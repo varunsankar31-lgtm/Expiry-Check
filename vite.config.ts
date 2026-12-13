@@ -6,7 +6,12 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (process.env.GITHUB_ACTIONS === 'true' ? '/Expiry-Check/' : '/');
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -19,7 +24,7 @@ export default defineConfig(() => {
           'assets/images/disclaimer_warning_shield.jpg',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'Expiry Check',
           short_name: 'Expiry Check',
           description:
@@ -27,23 +32,23 @@ export default defineConfig(() => {
           theme_color: '#0A0A0A',
           background_color: '#0A0A0A',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${base}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${base}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

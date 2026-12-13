@@ -282,7 +282,7 @@ export default function SplashScreen({
           {!imgFailed && (
             <img
               ref={imgRef}
-              src="/assets/images/splash_phone_shield.jpg"
+              src={`${import.meta.env.BASE_URL}assets/images/splash_phone_shield.jpg`}
               alt="Sculpted emerald verification shield"
               referrerPolicy="no-referrer"
               loading="eager"

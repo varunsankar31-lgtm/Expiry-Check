@@ -55,7 +55,7 @@ export default function DisclaimerModal({
           <div className="w-[68px] h-[68px] rounded-[15px] overflow-hidden flex items-center justify-center bg-[#0A0A0A] border border-white/10 shadow-[0_8px_18px_rgba(0,0,0,0.75)]">
             {!imgFailed ? (
               <img
-                src="/assets/images/disclaimer_warning_shield.jpg"
+                src={`${import.meta.env.BASE_URL}assets/images/disclaimer_warning_shield.jpg`}
                 alt="Safety disclaimer warning shield"
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
