@@ -1,0 +1,6 @@
+{
+  "name": "Expiry Check",
+  "description": "AI-powered mobile-first product expiry date and food spoilage scanner with offline local library.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

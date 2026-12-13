@@ -1,0 +1,520 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: var(--app-font-display);
+  --font-sans: var(--app-font-sans);
+}
+
+:root {
+  --app-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Precision Ceramic Light Mode (matching emerald aura & WCAG AA contrast) */
+  --bg: #f1f5f3;
+  --bg-deep: #e3ebe8;
+  --card: #ffffff;
+  --txt: #0b1411;
+  --mut: #42554e;
+  --grn: #059669;
+  --grn-bright: #10b981;
+  --red: #dc2626;
+  --amb: #d97706;
+  font-size: 16px;
+}
+
+/* Font Family Selections */
+html[data-font="modern"] {
+  --app-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-font="rounded"] {
+  --app-font-display: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-sans: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-font="editorial"] {
+  --app-font-display: "Fraunces", Georgia, serif;
+  --app-font-sans: "Lora", Georgia, serif;
+}
+
+html[data-font="easyread"] {
+  --app-font-display: "Lexend", -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-sans: "Lexend", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 4 Root Text Size Options */
+html[data-text-size="small"] {
+  font-size: 14.5px;
+}
+
+html[data-text-size="normal"] {
+  font-size: 16px;
+}
+
+html[data-text-size="large"] {
+  font-size: 17.75px;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 19.5px;
+}
+
+/* Pure Architectural Obsidian Dark Mode (#0A0A0A) */
+.dark {
+  --bg: #0A0A0A;
+  --bg-deep: #050505;
+  --card: #121614;
+  --txt: #f3f7f5;
+  --mut: #94a69f;
+  --grn: #10b981;
+  --grn-bright: #34d399;
+  --red: #ef4444;
+  --amb: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--txt);
+  font-family: var(--app-font-sans);
+  overflow: hidden;
+  transition: background-color 0.14s ease, color 0.14s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--app-font-display);
+}
+
+/* ============================================================
+   SCULPTED 3D HARDWARE SURFACES (Balanced Futuristic Precision)
+   ============================================================ */
+
+/* 3D Elevated Slab Card with machined top catchlight + physical 3px bottom thickness */
+.card-3d {
+  background: linear-gradient(168deg, #ffffff 0%, #f4f7f6 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -2px 0 rgba(15, 23, 42, 0.06) inset,
+    0 4px 0 rgba(196, 206, 203, 0.9),
+    0 14px 28px -6px rgba(15, 23, 42, 0.12);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .card-3d {
+  background: linear-gradient(168deg, #161d1a 0%, #0d1210 56%, #090d0b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.85) inset,
+    0 4px 0 #040605,
+    0 18px 36px -8px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(16, 185, 129, 0.06);
+}
+
+.card-3d-pressable:active {
+  transform: translateY(2px);
+}
+
+.dark .card-3d-pressable:active {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 1px 0 #040605,
+    0 8px 18px -4px rgba(0, 0, 0, 0.8);
+}
+
+/* 3D Domed Circular Hardware Button (Back, Upload, Live Toggle) */
+.btn-3d-circle {
+  background: linear-gradient(155deg, #ffffff 0%, #e5ecea 100%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 1.5px 1px rgba(255, 255, 255, 0.95) inset,
+    0 -2px 3px rgba(15, 23, 42, 0.08) inset,
+    0 3px 0 rgba(185, 196, 193, 0.95),
+    0 10px 20px rgba(15, 23, 42, 0.12);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .btn-3d-circle {
+  background: linear-gradient(155deg, #1d2622 0%, #101614 65%, #0a0e0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 1.5px 1px rgba(255, 255, 255, 0.16) inset,
+    0 -2px 4px rgba(0, 0, 0, 0.7) inset,
+    0 3px 0 #030504,
+    0 12px 24px rgba(0, 0, 0, 0.72);
+}
+
+.btn-3d-circle:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+/* 3D Recessed Track Well for Segmented Controls */
+.track-3d {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.09) 0%, rgba(15, 23, 42, 0.04) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 2px 5px rgba(15, 23, 42, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .track-3d {
+  background: linear-gradient(180deg, #040605 0%, #080c0a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Raised 3D Thumb Pill sliding inside the Recessed Track */
+.pill-3d {
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f0 100%);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 2px 0 rgba(180, 194, 189, 0.9),
+    0 5px 12px rgba(15, 23, 42, 0.14);
+}
+
+.dark .pill-3d {
+  background: linear-gradient(180deg, #21302a 0%, #141e1a 100%);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 2px 0 #040706,
+    0 6px 14px rgba(0, 0, 0, 0.75),
+    0 0 12px rgba(16, 185, 129, 0.18);
+}
+
+/* Sculpted 3D Socket + Floating Ceramic Sphere for Home Hub */
+.orb-3d-socket {
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.03) 72%, transparent 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(15, 23, 42, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .orb-3d-socket {
+  background: radial-gradient(circle at 50% 50%, #020303 0%, #070b09 74%, #0c1210 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Always-obsidian 3D titanium socket dedicated to the launch Splash screen (immune to Light Mode) */
+.splash-3d-socket {
+  background: radial-gradient(circle at 50% 50%, #020303 0%, #070b09 74%, #0d1512 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 8px 20px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 52px rgba(0, 0, 0, 0.85);
+}
+
+.orb-3d-sphere {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.98) 0%, rgba(235, 243, 240, 0.78) 28%, rgba(208, 222, 217, 0.96) 72%, rgba(178, 198, 191, 1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 2px 4px rgba(255, 255, 255, 1) inset,
+    0 -12px 22px rgba(15, 23, 42, 0.14) inset,
+    0 6px 0 rgba(168, 184, 179, 0.95),
+    0 22px 36px rgba(15, 23, 42, 0.22),
+    0 0 24px rgba(16, 185, 129, 0.12);
+  will-change: transform;
+}
+
+.dark .orb-3d-sphere {
+  background:
+    radial-gradient(circle at 30% 18%, rgba(92, 146, 126, 0.36) 0%, rgba(28, 41, 36, 0.94) 30%, rgba(13, 19, 17, 0.98) 68%, #060908 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 2.5px 4px rgba(255, 255, 255, 0.2) inset,
+    0 -16px 28px rgba(0, 0, 0, 0.9) inset,
+    0 6px 0 #020403,
+    0 26px 46px rgba(0, 0, 0, 0.92),
+    0 0 32px rgba(16, 185, 129, 0.14);
+}
+
+.dark .orb-3d-sphere:hover {
+  box-shadow:
+    0 3px 5px rgba(255, 255, 255, 0.26) inset,
+    0 -16px 28px rgba(0, 0, 0, 0.9) inset,
+    0 8px 0 #020403,
+    0 32px 54px rgba(0, 0, 0, 0.95),
+    0 0 46px rgba(16, 185, 129, 0.26);
+}
+
+.dark .orb-3d-sphere:active {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.85) inset,
+    0 -2px 4px rgba(255, 255, 255, 0.08) inset,
+    0 2px 0 #020403,
+    0 10px 22px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(52, 211, 153, 0.32);
+}
+
+/* Primary 3D Emerald CTA Button */
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #45c48c 0%, #279464 100%);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  box-shadow:
+    0 1.5px 1px rgba(255, 255, 255, 0.34) inset,
+    0 -2px 4px rgba(6, 78, 59, 0.45) inset,
+    0 4px 0 #145338,
+    0 14px 28px rgba(16, 185, 129, 0.28);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-3d-emerald:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 6px rgba(6, 78, 59, 0.55) inset,
+    0 1px 0 #145338,
+    0 6px 14px rgba(16, 185, 129, 0.22);
+}
+
+/* ============================================================
+   60FPS GPU MOTION KEYFRAMES
+   ============================================================ */
+
+@keyframes aura-breathe {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.025);
+  }
+}
+
+.aura-breathe {
+  animation: aura-breathe 5.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 26px, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--ember-peak, 0.92);
+  }
+  55% {
+    transform: translate3d(var(--ember-drift, 6px), -105px, 0) scale(1.1);
+    opacity: var(--ember-peak, 0.88);
+  }
+  88% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(calc(var(--ember-drift, 6px) * -0.55), -210px, 0) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ember-pulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.ember-particle {
+  animation: ember-rise var(--ember-dur, 7s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.ember-anchor {
+  animation: ember-pulse var(--ember-dur, 3.8s) ease-in-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes splash-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.splash-ring {
+  animation: splash-spin 1.65s linear infinite;
+  will-change: transform;
+}
+
+.splash-ring-reverse {
+  animation: splash-spin-reverse 7.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scan-sweep {
+  0%, 100% {
+    transform: translate3d(0, -82px, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 82px, 0);
+    opacity: 0.95;
+  }
+}
+
+.scan-laser {
+  animation: scan-sweep 1.85s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bracket-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.976);
+    opacity: 1;
+  }
+}
+
+.bracket-breathe {
+  animation: bracket-breathe 2.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes shield-sheen {
+  0% {
+    transform: translate3d(-145%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(175%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.shield-sheen {
+  animation: shield-sheen 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s 1 forwards;
+  will-change: transform, opacity;
+}
+
+/* 5-Stage Global CSS Motion Intensity Controls */
+html[data-motion-level="1"] .aura-breathe,
+html[data-motion-level="1"] .ember-particle,
+html[data-motion-level="1"] .ember-anchor,
+html[data-motion-level="1"] .bracket-breathe,
+html[data-motion-level="1"] .shield-sheen,
+html[data-motion-level="1"] .splash-ring-reverse {
+  animation: none !important;
+}
+
+html[data-motion-level="1"] .splash-ring {
+  animation-duration: 5.5s;
+  opacity: 0.65;
+}
+
+html[data-motion-level="2"] .aura-breathe {
+  animation-duration: 7.4s;
+}
+html[data-motion-level="2"] .bracket-breathe {
+  animation-duration: 3.6s;
+}
+html[data-motion-level="2"] .splash-ring {
+  animation-duration: 2.6s;
+}
+
+html[data-motion-level="3"] .aura-breathe {
+  animation-duration: 6s;
+}
+html[data-motion-level="3"] .bracket-breathe {
+  animation-duration: 2.9s;
+}
+html[data-motion-level="3"] .splash-ring {
+  animation-duration: 2s;
+}
+
+html[data-motion-level="4"] .aura-breathe {
+  animation-duration: 5s;
+}
+html[data-motion-level="4"] .bracket-breathe {
+  animation-duration: 2.3s;
+}
+html[data-motion-level="4"] .splash-ring {
+  animation-duration: 1.65s;
+}
+
+html[data-motion-level="5"] .aura-breathe {
+  animation-duration: 4.4s;
+}
+html[data-motion-level="5"] .bracket-breathe {
+  animation-duration: 2s;
+}
+html[data-motion-level="5"] .splash-ring {
+  animation-duration: 1.38s;
+}
+
+.library-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.library-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.library-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+.dark .library-scroll::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-breathe,
+  .ember-particle,
+  .ember-anchor,
+  .scan-laser,
+  .bracket-breathe,
+  .shield-sheen,
+  .splash-ring-reverse {
+    animation: none !important;
+  }
+
+  .splash-ring {
+    animation-duration: 4.5s;
+  }
+}
